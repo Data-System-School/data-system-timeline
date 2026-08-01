@@ -15,6 +15,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" />
 <title>Data Systems Development Timeline, 1960s–2026</title>
+<link rel="alternate" hreflang="en" href="https://data-system-school.github.io/data-system-timeline/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://data-system-school.github.io/data-system-timeline/zh/" />
+<link rel="alternate" hreflang="x-default" href="https://data-system-school.github.io/data-system-timeline/" />
+<script>
+(function () {
+    var KEY = 'preferredLang';
+    var isZh = document.documentElement.lang.indexOf('zh') === 0;
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    var browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+    var pref = stored || (browserLang.indexOf('zh') === 0 ? 'zh' : 'en');
+    var target = null;
+    if (pref === 'zh' && !isZh) target = 'zh/index.html';
+    if (pref === 'en' && isZh) target = '../index.html';
+    if (target) location.replace(target + location.search + location.hash);
+})();
+</script>
 <style>
 :root {
     --bg: #0b1020;
@@ -253,6 +270,14 @@ mark { background: rgba(255,226,154,.25); color: var(--ink); padding: 0 .15em; b
     .subtitle, .meta, .footer, .side-panel p { color:#333; }
     a { color:#0645ad; }
 }
+.nav-bar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 10px 0 0; }
+.lang-switch { display: inline-flex; align-items: center; gap: 8px; }
+.lang-switch .globe { font-size: 1rem; }
+.lang-select { width: auto; padding: 8px 12px; }
+@media (max-width: 980px) {
+    .nav-bar { justify-content: space-between; }
+    .nav-bar .filter-toggle { flex: 1; width: auto; }
+}
 .skip-nav { position: absolute; left: -9999px; top: 0; z-index: 999; background: var(--accent); color: var(--bg); padding: 8px 16px; border-radius: 0 0 8px 0; font-weight: 600; text-decoration: none; }
 .skip-nav:focus { left: 0; }
 .btn:focus-visible, .chip:focus-visible, .ddia-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -276,10 +301,19 @@ mark { background: rgba(255,226,154,.25); color: var(--ink); padding: 0 .15em; b
 
 <div class="controls-wrap">
     <div class="wrapper">
-        <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterBody">
-            <span>Filters</span>
-            <span class="toggle-icon">▼</span>
-        </button>
+        <div class="nav-bar">
+            <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterBody">
+                <span>Filters</span>
+                <span class="toggle-icon">▼</span>
+            </button>
+            <div class="lang-switch">
+                <span class="globe" aria-hidden="true">🌐</span>
+                <select id="langSelect" class="select lang-select" aria-label="Language / 語言">
+                    <option value="en">English</option>
+                    <option value="zh">繁體中文</option>
+                </select>
+            </div>
+        </div>
         <div class="filter-body" id="filterBody">
             <div>
                 <div class="controls">
@@ -1866,6 +1900,18 @@ reset.addEventListener('click', () => {
 });
 loadFromURL();
 applyFilters();
+
+const langSelect = document.getElementById('langSelect');
+const pageIsZh = document.documentElement.lang.indexOf('zh') === 0;
+langSelect.value = pageIsZh ? 'zh' : 'en';
+langSelect.addEventListener('change', () => {
+    try { localStorage.setItem('preferredLang', langSelect.value); } catch (e) {}
+    if (langSelect.value === 'zh' && !pageIsZh) {
+        location.href = 'zh/index.html' + location.search + location.hash;
+    } else if (langSelect.value === 'en' && pageIsZh) {
+        location.href = '../index.html' + location.search + location.hash;
+    }
+});
 
 document.addEventListener('click', e => {
     const chip = e.target.closest('.ddia-chip');
