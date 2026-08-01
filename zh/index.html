@@ -15,23 +15,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" />
 <title>資料系統發展時間軸，1960s–2026</title>
-<link rel="alternate" hreflang="en" href="https://data-system-school.github.io/data-system-timeline/" />
-<link rel="alternate" hreflang="zh-Hant" href="https://data-system-school.github.io/data-system-timeline/zh/" />
-<link rel="alternate" hreflang="x-default" href="https://data-system-school.github.io/data-system-timeline/" />
-<script>
-(function () {
-    var KEY = 'preferredLang';
-    var isZh = document.documentElement.lang.indexOf('zh') === 0;
-    var stored = null;
-    try { stored = localStorage.getItem(KEY); } catch (e) {}
-    var browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    var pref = stored || (browserLang.indexOf('zh') === 0 ? 'zh' : 'en');
-    var target = null;
-    if (pref === 'zh' && !isZh) target = 'zh/index.html';
-    if (pref === 'en' && isZh) target = '../index.html';
-    if (target) location.replace(target + location.search + location.hash);
-})();
-</script>
+<link rel="alternate" hreflang="en" href="https://datasystem.school/data-system-timeline" />
+<link rel="alternate" hreflang="zh-Hant" href="https://datasystem.school/data-system-timeline/zh/index.html" />
+<link rel="alternate" hreflang="x-default" href="https://datasystem.school/data-system-timeline" />
 <style>
 /* ============================================================
    Data System Timeline — Neo-Brutalist Blueprint
@@ -1988,15 +1974,23 @@ reset.addEventListener('click', () => {
 loadFromURL();
 applyFilters();
 
+// The URL decides the language, and nothing redirects on load: this page is
+// always Chinese and /data-system-timeline is always English, so a shared link
+// opens in the language it points at. Switching here still records the choice
+// under 'dss_lang' — the key the landing page reads — so datasystem.school
+// opens in whichever language was picked last.
+const LANG_HREF = {
+    en: 'https://datasystem.school/data-system-timeline',
+    zh: 'https://datasystem.school/data-system-timeline/zh/index.html'
+};
 const langSelect = document.getElementById('langSelect');
 const pageIsZh = document.documentElement.lang.indexOf('zh') === 0;
 langSelect.value = pageIsZh ? 'zh' : 'en';
 langSelect.addEventListener('change', () => {
-    try { localStorage.setItem('preferredLang', langSelect.value); } catch (e) {}
-    if (langSelect.value === 'zh' && !pageIsZh) {
-        location.href = 'zh/index.html' + location.search + location.hash;
-    } else if (langSelect.value === 'en' && pageIsZh) {
-        location.href = '../index.html' + location.search + location.hash;
+    const wantsZh = langSelect.value === 'zh';
+    try { localStorage.setItem('dss_lang', wantsZh ? 'zh-TW' : 'en'); } catch (e) {}
+    if (wantsZh !== pageIsZh) {
+        location.href = LANG_HREF[wantsZh ? 'zh' : 'en'] + location.search + location.hash;
     }
 });
 
