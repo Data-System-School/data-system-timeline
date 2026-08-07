@@ -228,6 +228,31 @@ h3 { margin: 4px 0 0; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.12;
 .no-results { display: none; padding: 30px; text-align: center; color: var(--muted); border: 2px dashed var(--line); background: var(--paper); }
 .footer { padding: 36px 0 70px; color: var(--muted); border-top: 2px solid var(--line); background: var(--bg-warm); }
 .footer strong { color: var(--ink); }
+/* GitHub star ask. Borrows .btn's hard-edged press, tinted yellow so it reads as
+   a request rather than one more filter control sitting in the chrome. */
+.star-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 2px solid var(--line); background: var(--tint-yellow); color: var(--ink);
+    padding: 11px 16px; text-decoration: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase;
+    box-shadow: 4px 4px 0 var(--shadow);
+    transition: transform .08s ease, box-shadow .08s ease;
+}
+.star-cta:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+.star-cta:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--shadow); }
+.star-cta .star { color: var(--red); font-size: 15px; line-height: 1; }
+.hero .star-cta { margin-top: 26px; }
+.star-block {
+    margin: 26px 0 0; padding: 20px 22px;
+    border: 2px solid var(--line); background: var(--paper);
+    box-shadow: 4px 4px 0 var(--shadow);
+}
+.star-block h2 {
+    margin: 0 0 9px; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--muted2);
+}
+.star-block p { margin: 0 0 16px; max-width: 640px; }
 mark { background: var(--yellow); color: var(--ink); padding: 0 .12em; }
 .collapse-toggle {
     display: none; width: 100%; border: 2px solid var(--line); background: var(--paper);
@@ -374,6 +399,10 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 .12em; }
             <div class="stat"><strong>25</strong><span>個技術類別</span></div>
             <div class="stat"><strong>1960–2026</strong><span>涵蓋期間</span></div>
         </div>
+        <a class="star-cta" href="https://github.com/Data-System-School/data-system-timeline" target="_blank" rel="noopener noreferrer">
+            <span class="star" aria-hidden="true">★</span>
+            <span>到 GitHub 給這個專案一顆星</span>
+        </a>
     </div>
 </header>
 
@@ -1860,6 +1889,14 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 .12em; }
     <div class="wrapper">
         <p id="interpretive-arc"><strong>整體脈絡：</strong>資料系統從集中式的營運紀錄，一路演進到關聯式抽象、可靠的交易處理、分析型資料倉儲、Web 規模分散式系統、雲端原生架構、即時串流、開放的 lakehouse 表格式，最終走向面向 AI 的語意檢索。2026 年的前沿課題不只是儲存資料，而是讓異質的營運、分析、串流與向量資料，達到足夠一致、新鮮、便宜且可查詢的程度，供人類與軟體 agent 使用。</p>
         <p>參考資料內嵌於每張卡片中。這是一份精選時間軸，而非涵蓋所有資料庫產品或研究論文的完整歷史。</p>
+        <section class="star-block" aria-labelledby="star-heading">
+            <h2 id="star-heading">為這個專案加星</h2>
+            <p>這份時間軸完全免費且開源。如果它幫你看懂了資料系統是怎麼走到今天的，請到 GitHub 給這個 repo 一顆星——那是我們判斷這件事值不值得繼續做下去最清楚的訊號，也是多數人一開始認識這個專案的途徑。</p>
+            <a class="star-cta" href="https://github.com/Data-System-School/data-system-timeline" target="_blank" rel="noopener noreferrer">
+                <span class="star" aria-hidden="true">★</span>
+                <span>為 data-system-timeline 加星</span>
+            </a>
+        </section>
         <p style="margin-top: 24px;">作者：<a href="https://datasystem.school/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">Data System School</a></p>
     </div>
 </footer>
